@@ -1,8 +1,8 @@
 # 🌊 TARANG — Connected Local Supply Network
 
 > Stock visibility, supplier discovery, and disruption recovery planning for local businesses (Pragyan Hackathon 2026).
-
-![TARANG UI Preview](docs/pitch/preview.png)
+> 
+![TARANG UI Preview](preview.png%20.png)
 
 ## ✨ Key Highlights
 - **Multi-Role Demo Workspace:** Retailer (*Kopargaon Hardware*), Supplier (*Kopargaon Wholesale*), Producer (*Godavari Producers*), Warehouse, Transporter, and Buyer flows.
