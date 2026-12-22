@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {simulate,optimize,plans} from '../dist/engine.js';
+test('10-day supplier outage exhausts stock on day 5',()=>{const r=simulate();assert.equal(r.days[5].stock,0);assert.equal(r.days[5].revenue,0);assert.equal(r.days[6].shortfall,84);assert.equal(r.revenue,340200);assert.equal(r.orders,7);assert.equal(r.downtime,5)});
+test('combined plan protects every unit without negative stock',()=>{const r=simulate({},plans[3]);assert.equal(r.revenue,0);assert.equal(r.downtime,0);assert.equal(r.days.at(-1).stock,0);assert.ok(r.days.every(d=>d.stock>=0))});
+test('objective changes recommendation',()=>{assert.equal(optimize({},'balanced')[0].id,'balanced');assert.equal(optimize({},'cost')[0].id,'none')});
+test('reserve stock is constrained by actual availability',()=>{assert.equal(simulate({reserve:0},plans[3]).missing,160)});
+test('longer outages exceed finite recovery capacity',()=>{assert.equal(simulate({duration:20},plans[3]).missing,840)});
+test('demand surge increases exposure',()=>{assert.ok(simulate({consumption:109.2}).revenue>simulate().revenue)});
+test('invalid inputs fail explicitly',()=>{for(const input of [{duration:0},{duration:31},{duration:2.5},{inventory:-1},{consumption:0},{unitRevenue:0},{inventory:NaN}])assert.throws(()=>simulate(input))});
+test('inventory conservation for each recovery strategy',()=>{for(const plan of plans){const r=simulate({},plan);const supply=420+plan.quantity+plan.transfer;assert.equal(supply-(840-r.missing),r.days.at(-1).stock)}});
